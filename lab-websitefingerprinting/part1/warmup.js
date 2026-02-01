@@ -22,7 +22,18 @@ function measureNLines() {
   let result = [];
 
   // TODO: Exercise 1-1
+  const N = 128;
+  const LINE_SIZE = 16;
+  const M = new Array(N * LINE_SIZE).fill(-1);
 
+  for (let i = 0; i < 10; i++){
+    const start = performance.now();
+    for (let j = 0; j < N; j++){
+      let val = M[j * LINE_SIZE]
+    }
+    const end = performance.now()
+    result.push(end - start)
+  }
   return result;
 }
 
