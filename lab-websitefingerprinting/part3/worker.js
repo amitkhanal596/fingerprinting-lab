@@ -1,6 +1,6 @@
 // Number of sweep counts
 // TODO (Exercise 3-1): Choose an appropriate value!
-let P = 1000;
+let P = 1;
 
 // Number of elements in your trace
 let K = 5 * 1000 / P; 
@@ -22,6 +22,21 @@ function record() {
   start = performance.now();
 
   // TODO (Exercise 3-1): Record data for 5 seconds and save values to T.
+  const LINE_SIZE = 16;
+  const N = 300000;
+
+  for (let i = 0; i < K; i++) {
+    let count = 0;
+    const windowStart = performance.now();
+
+    while (performance.now() - windowStart < P) {
+      for (let j = 0; j < N; j++) {
+        count++;
+      }
+    }
+
+    T[i] = count;
+  }
 
   // Once done recording, send result to main thread
   postMessage(JSON.stringify(T));

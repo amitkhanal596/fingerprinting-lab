@@ -22,7 +22,7 @@ function measureNLines() {
   let result = [];
 
   // TODO: Exercise 1-1
-  const N = 128;
+  const N = 100;
   const LINE_SIZE = 16;
   const M = new Array(N * LINE_SIZE).fill(-1);
 
@@ -34,8 +34,24 @@ function measureNLines() {
     const end = performance.now()
     result.push(end - start)
   }
+  console.log(median(result))
   return result;
 }
+
+function median(arr) {
+  if (arr.length === 0) return null;
+
+  const nums = [...arr].sort((a, b) => a - b);
+  const n = nums.length;
+  const mid = Math.floor(n / 2);
+
+  if (n % 2 === 0) {
+    return (nums[mid - 1] + nums[mid]) / 2;
+  }
+
+  return nums[mid];
+}
+
 
 document.getElementById(
   "exercise1-values"
